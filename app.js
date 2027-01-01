@@ -10,7 +10,7 @@ const pool = require("./db_users") // ./ means the current directory. If removed
 
 // variable and constants
 const COLUMNS = "id, username, firstname, lastname, birthdate::text" // columns sent back to the client in responses
-const { validateUserData } = require("./validation") // import the validation function from validation.js
+const { validateUserData } = require("./validation") // with {} validation is still completely charged but only the desired function are local variables in this file
 
 
 //Runs before every route that has ":id"
@@ -57,7 +57,7 @@ app.post("/users", async (req, res) => {
 
 // Read ALL
 app.get("/users", async (req, res) => {
-  const result = await pool.query(`SELECT ${COLUMNS} FROM users ORDER BY id`); // fetch all users from the database ordered by id
+  const result = await pool.query(`SELECT ${COLUMNS} FROM users ORDER BY id`); // get all users from the database ordered by id
   res.json(result.rows); // respond with the list of all users
 })
 

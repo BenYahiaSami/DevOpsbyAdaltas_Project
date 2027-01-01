@@ -25,4 +25,4 @@ function validateUserData({ username, firstname, lastname, birthdate }) {
   return null; // no error, data is correct
 }
 
-module.exports = { validateUserData };
+module.exports = { validateUserData }; // {} purpose: export the function as a property of an object so it can be imported elsewhere

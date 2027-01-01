@@ -1,0 +1,35 @@
+name : CI
+
+on: [push] # run at every push
+
+jobs: # define the jobs that will run in the CI pipeline
+  test:
+    runs-on: ubuntu-latest  # test on a linux machine
+    services:
+      postgres: #temporaryd database
+        image: postgres:19
+        env:
+          POSTGRES_PASSWORD: ci-postgres-password
+          POSTGRES_DB: db_users
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-retries 10
+    env:
+        PGHOST: localhost
+        PGPORT: 5432
+        PGUSER: postgres
+        PGPASSWORD: ci-postgres-password
+        PGDATABASE: db_users
+    steps:
+        - uses: actions/checkout@v7 # download the repository code
+        - uses: actions/setup-node@v7 # install Node.js
+          with:
+            node-version: 24 # specify the Node.js version to install
+        - run: npm ci
+        - run: cat SQL_Query/*.sql | psql -v ON_ERROR_STOP=1 # create table
+        - run: npm test
+
+    
