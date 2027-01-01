@@ -1,16 +1,16 @@
 {
 
-  "name": "project_ben-yahia_sami",
+  "name": "DevOps_Project_BEN-YAHIA_SAMI",
 
   "version": "1.0.0",
 
-  "description": "",
+  "description": "Simple user management API with CRUD operations, CI integration",
 
   "main": "index.js",
 
   "scripts": {
 
-    "test": "node --test",
+    "test": "node --env-file-if-exists=.env --test",
 
     "start": "node --env-file-if-exists=.env index.js"
 
