@@ -54,6 +54,7 @@ app.get("/health", async (req, res) => {  //async necessary to use await inside 
     await pool.query("SELECT 1"); // check the connection with a database with a simple query. 
     res.json({ status: "ok" });
   } catch (error) {
+    console.error("Database connection error:", error.message)
     res.status(503).json({ status: "database unreachable" })
   }
 });
