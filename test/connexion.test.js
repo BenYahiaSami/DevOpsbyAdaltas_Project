@@ -5,6 +5,6 @@ const pool = require("../db_users"); // Import the database connection pool from
 test.after(() => pool.end());  // close the pool after the tests have finished
 
 test("The database connection is established", async () => {
-    const result = await pool.query("SELECT 1 AS result"); // Execute a simple query to check the connection
-    assert.strictEqual(result.rows[0].answer, 1);
+    const result = await pool.query("SELECT 1 AS value"); // Execute a simple query to check the connection
+    assert.strictEqual(result.rows[0].value, 1);
 })
